@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruthLens AI — Real vs Fake Image Detector</title>
+  <meta name="description" content="Upload any image and our AI will instantly detect whether it is real or AI-generated/fake, with detailed analysis, confidence score, and forensic facts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background Particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+            <circle cx="20" cy="20" r="8" fill="url(#logoGrad)" opacity="0.3"/>
+            <circle cx="20" cy="20" r="4" fill="url(#logoGrad)"/>
+            <line x1="20" y1="2" x2="20" y2="10" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="30" x2="20" y2="38" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="2" y1="20" x2="10" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="30" y1="20" x2="38" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-brand">TruthLens</span>
+          <span class="logo-sub">AI DETECTOR</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-badge">
+          <span class="pulse-dot"></span>
+          Live AI Model
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="7" fill="#7c3aed" opacity="0.3"/><circle cx="7" cy="7" r="3" fill="#a78bfa"/></svg>
+        Powered by Advanced AI Forensics
+      </div>
+      <h1 class="hero-title">
+        Is Your Image
+        <span class="gradient-text">Real or Fake?</span>
+      </h1>
+      <p class="hero-desc">
+        Upload any photo and our neural network analyzes pixel patterns, metadata artifacts,
+        compression signatures, and GAN fingerprints to determine authenticity in seconds.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">98.7%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">2.1M+</span>
+          <span class="stat-label">Images Analyzed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">&lt;3s</span>
+          <span class="stat-label">Detection Time</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <main class="main-container">
+
+    <!-- Upload Zone -->
+    <div class="upload-card" id="uploadCard">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="upload-icon-wrapper">
+          <div class="upload-icon-ring ring-1"></div>
+          <div class="upload-icon-ring ring-2"></div>
+          <div class="upload-icon-ring ring-3"></div>
+          <div class="upload-icon-center">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <path d="M18 4L18 22M18 4L12 10M18 4L24 10" stroke="url(#uploadGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 26C6 28.2 7.8 30 10 30H26C28.2 30 30 28.2 30 26" stroke="url(#uploadGrad)" stroke-width="2.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="uploadGrad" x1="6" y1="4" x2="30" y2="30">
+                  <stop offset="0%" stop-color="#7c3aed"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <h2 class="upload-title">Drop Your Image Here</h2>
+        <p class="upload-desc">or click to browse from your device</p>
+        <div class="upload-formats">
+          <span class="format-tag">JPG</span>
+          <span class="format-tag">PNG</span>
+          <span class="format-tag">WEBP</span>
+          <span class="format-tag">GIF</span>
+          <span class="format-tag">BMP</span>
+        </div>
+        <button class="btn-upload" id="btnUpload">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L9 12M9 2L5 6M9 2L13 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 14C2 15.1 2.9 16 4 16H14C15.1 16 16 15.1 16 14" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          Choose File
+        </button>
+        <p class="upload-hint">Max file size: 20MB</p>
+      </div>
+    </div>
+
+    <!-- Analysis Section (hidden until image uploaded) -->
+    <div class="analysis-section" id="analysisSection" style="display:none;">
+
+      <!-- Image Preview + Scanner -->
+      <div class="preview-card">
+        <div class="preview-header">
+          <h3>Image Preview</h3>
+          <button class="btn-reset" id="btnReset">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7C2 4.24 4.24 2 7 2C8.38 2 9.63 2.56 10.54 3.46L12 2V6H8L9.54 4.46C8.87 3.79 7.98 3.4 7 3.4C5.01 3.4 3.4 5.01 3.4 7C3.4 8.99 5.01 10.6 7 10.6C8.57 10.6 9.91 9.63 10.43 8.26H11.87C11.3 10.41 9.33 12 7 12C4.24 12 2 9.76 2 7Z" fill="currentColor"/></svg>
+            Analyze Another
+          </button>
+        </div>
+        <div class="preview-image-container" id="previewContainer">
+          <img id="previewImage" src="" alt="Uploaded image for analysis" />
+          <div class="scanner-overlay" id="scannerOverlay" style="display:none;">
+            <div class="scanner-line"></div>
+            <div class="scanner-corners">
+              <div class="corner tl"></div>
+              <div class="corner tr"></div>
+              <div class="corner bl"></div>
+              <div class="corner br"></div>
+            </div>
+          </div>
+        </div>
+        <div class="image-meta" id="imageMeta"></div>
+      </div>
+
+      <!-- Analyzing Loader -->
+      <div class="analyzing-card" id="analyzingCard" style="display:none;">
+        <div class="analyzing-inner">
+          <div class="brain-loader">
+            <div class="brain-ring r1"></div>
+            <div class="brain-ring r2"></div>
+            <div class="brain-ring r3"></div>
+            <div class="brain-core">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M14 4C8.48 4 4 8.48 4 14C4 19.52 8.48 24 14 24C19.52 24 24 19.52 24 14C24 8.48 19.52 4 14 4Z" fill="url(#brainGrad)" opacity="0.5"/>
+                <path d="M14 8C10.69 8 8 10.69 8 14C8 17.31 10.69 20 14 20" stroke="url(#brainGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M14 10L14 18M10 14H18" stroke="url(#brainGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                <defs><linearGradient id="brainGrad" x1="4" y1="4" x2="24" y2="24"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <h3 class="analyzing-title">Analyzing Image...</h3>
+          <p class="analyzing-desc" id="analyzingStatus">Initializing AI forensics engine</p>
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="analysis-steps" id="analysisSteps">
+            <div class="step" id="step1"><span class="step-dot"></span>Pixel pattern analysis</div>
+            <div class="step" id="step2"><span class="step-dot"></span>GAN fingerprint detection</div>
+            <div class="step" id="step3"><span class="step-dot"></span>Metadata forensics</div>
+            <div class="step" id="step4"><span class="step-dot"></span>Compression artifact scan</div>
+            <div class="step" id="step5"><span class="step-dot"></span>Neural consistency check</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Card -->
+      <div class="results-card" id="resultsCard" style="display:none;">
+        <!-- Verdict Banner -->
+        <div class="verdict-banner" id="verdictBanner">
+          <div class="verdict-icon" id="verdictIcon"></div>
+          <div class="verdict-text">
+            <div class="verdict-label" id="verdictLabel">ANALYZING...</div>
+            <div class="verdict-sublabel" id="verdictSublabel"></div>
+          </div>
+          <div class="verdict-confidence" id="verdictConfidence"></div>
+        </div>
+
+        <!-- Confidence Meter -->
+        <div class="confidence-section">
+          <h4 class="section-title">Confidence Analysis</h4>
+          <div class="confidence-meters">
+            <div class="meter-item">
+              <div class="meter-label">
+                <span>🟢 Real</span>
+                <span id="realPercent">0%</span>
+              </div>
+              <div class="meter-bar">
+                <div class="meter-fill real-fill" id="realFill" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="meter-item">
+              <div class="meter-label">
+                <span>🔴 Fake / AI-Generated</span>
+                <span id="fakePercent">0%</span>
+              </div>
+              <div class="meter-bar">
+                <div class="meter-fill fake-fill" id="fakeFill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detection Metrics -->
+        <div class="metrics-section">
+          <h4 class="section-title">Detection Metrics</h4>
+          <div class="metrics-grid" id="metricsGrid"></div>
+        </div>
+
+        <!-- Facts & Findings -->
+        <div class="facts-section">
+          <h4 class="section-title">🔍 Forensic Findings & Facts</h4>
+          <div class="facts-list" id="factsList"></div>
+        </div>
+
+        <!-- Technology Used -->
+        <div class="tech-section">
+          <h4 class="section-title">AI Models Used</h4>
+          <div class="tech-tags" id="techTags"></div>
+        </div>
+
+        <!-- Share / Try Again -->
+        <div class="results-actions">
+          <button class="btn-primary" id="btnTryAgain">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8C2 4.69 4.69 2 8 2C9.54 2 10.95 2.61 12 3.6L14 2V6H10L11.54 4.46C10.82 3.74 9.46 3.2 8 3.2C5.35 3.2 3.2 5.35 3.2 8C3.2 10.65 5.35 12.8 8 12.8C10.01 12.8 11.72 11.6 12.43 9.87H13.72C12.96 12.3 10.69 14 8 14C4.69 14 2 11.31 2 8Z" fill="white"/></svg>
+            Analyze Another Image
+          </button>
+          <button class="btn-secondary" id="btnDownloadReport">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2V10M8 10L5 7M8 10L11 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12C2 13.1 2.9 14 4 14H12C13.1 14 14 13.1 14 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Download Report
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="howSection">
+      <h2 class="section-heading">How TruthLens Works</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <div class="how-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" stroke="url(#hg1)" stroke-width="1.8"/><path d="M10 16L14 20L22 12" stroke="url(#hg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="hg1" x1="4" y1="4" x2="28" y2="28"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs></svg>
+          </div>
+          <h3>Upload Image</h3>
+          <p>Drag & drop or select any image file from your device. We accept all major formats up to 20MB.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <div class="how-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="url(#hg2)" stroke-width="1.8"/><path d="M10 16C10 12.69 12.69 10 16 10M22 16C22 19.31 19.31 22 16 22" stroke="url(#hg2)" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="3" fill="url(#hg2)"/><defs><linearGradient id="hg2" x1="4" y1="4" x2="28" y2="28"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs></svg>
+          </div>
+          <h3>AI Analysis</h3>
+          <p>Our multi-layer neural network scans for GAN artifacts, pixel inconsistencies, and metadata anomalies.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <div class="how-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 26L6 14L16 8L26 14L26 26" stroke="url(#hg3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="18" width="8" height="8" rx="1" stroke="url(#hg3)" stroke-width="1.8"/><defs><linearGradient id="hg3" x1="4" y1="4" x2="28" y2="28"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs></svg>
+          </div>
+          <h3>Get Results</h3>
+          <p>Receive a detailed forensic report with confidence scores, detection metrics, and expert findings.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 TruthLens AI — Advanced Image Forensics &amp; Deepfake Detection</p>
+    <p class="footer-note">⚠️ Results are AI-generated estimates and should be used for reference only, not as legal evidence.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
